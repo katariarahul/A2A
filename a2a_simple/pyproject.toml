@@ -1,0 +1,16 @@
+[project]
+name = "a2a-simple"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "a2a>=0.44",
+    "a2a-sdk[http-server]==1.4.1",
+    "fastapi>=0.135.3",
+    "httpx>=0.28.1",
+    "pydantic-ai>=2.82.0",
+    "python-a2a[all]>=0.5.10",
+    "tzdata>=2026.6",
+    "uvicorn>=0.44.0",
+]
