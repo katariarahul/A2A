@@ -20,7 +20,7 @@ class CapitalAgentExecutor(AgentExecutor):
         print("start... ", AGENT, request_id, source, context)
         query = context.get_user_input().lower()
         try:
-            text = await call_llm(time_llm, query, request_id)
+            text = await call_llm(capital_llm, query, request_id)
         except Exception as exc:
             print("failed", AGENT, request_id, repr(exc))
             text = "Sorry, I couldn't answer that right now."
