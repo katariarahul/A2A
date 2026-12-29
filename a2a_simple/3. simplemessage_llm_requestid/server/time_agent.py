@@ -23,8 +23,11 @@ class TimeAgentExecutor(AgentExecutor):
         request_id, source = resolve_request_id(context)
         print("start... ", AGENT, request_id, source, context)
         query = context.get_user_input().lower()
-        text = await call_llm(time_llm, query, request_id)
-        
+        try:
+            text = await call_llm(time_llm, query, request_id)
+        except Exception as exc:
+            print("failed", AGENT, request_id, repr(exc))
+            text = "Sorry, I couldn't answer that right now."
         # --- Part 2: the LLM call goes here, passing request_id on.
         reply = new_text_message(text, context_id=context.context_id, task_id=context.task_id)
         reply.metadata[META_KEY] = request_id  # echo back so the caller can audit
