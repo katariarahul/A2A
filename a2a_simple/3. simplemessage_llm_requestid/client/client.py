@@ -82,7 +82,7 @@ async def ask(query: str) -> None:
         client = factory.create(best_card)
 
         # Build the message and attach the request ID.
-        message = new_text_message(query, role=Role.ROLE_USER)
+        message = new_text_message(query)
         message.metadata["request_id"] = request_id           # in the payload metadata
         request = SendMessageRequest(message=message)
         call_ctx = ClientCallContext(service_parameters={"X-Request-ID": request_id})  # as an HTTP header

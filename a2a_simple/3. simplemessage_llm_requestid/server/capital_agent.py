@@ -8,7 +8,7 @@ from a2a.types import AgentSkill
 
 from a2a_common import build_app, make_card
 
-from llm_common import call_llm
+from llm_common import call_llm, capital_llm
 from commonlib import META_KEY, resolve_request_id
 
 PORT = 9002
@@ -19,7 +19,7 @@ class CapitalAgentExecutor(AgentExecutor):
         request_id, source = resolve_request_id(context)
         print("start... ", AGENT, request_id, source, context)
         query = context.get_user_input().lower()
-        text = await call_llm(query)
+        text = await call_llm(capital_llm, query, request_id)
 
         # --- Part 2: the LLM call goes here, passing request_id on.
         reply = new_text_message(text, context_id=context.context_id, task_id=context.task_id)
